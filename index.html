@@ -740,6 +740,28 @@ body.admin .mf-inbox{display:block}
 .mf-manual h5{font-size:1rem;margin:0}.mf-manual p{margin:0;font-size:.8rem;color:var(--muted)}
 .mf-manual .mf-fld{margin-bottom:4px}
 @media(max-width:720px){.mf-grid{grid-template-columns:1fr}.mf-prev canvas{max-width:200px}.mf-prev{order:-1}}
+
+/* ---- tautan kabar + dokumentasi galeri ---- */
+.n-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 16px;border-radius:999px;background:var(--btn-bg);color:var(--btn-ink);font-weight:700;font-size:.85rem;text-decoration:none;box-shadow:var(--raise)}
+.n-link svg{width:1em;height:1em}
+.n-link:hover{transform:translateY(-2px)}
+.tile .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile.has-ph .cap{position:relative;z-index:3;background:rgba(255,255,255,.9);color:#4a2a22;padding:5px 12px;border-radius:12px;max-width:100%}
+.tile.has-ph .cap small{color:#7a4a3a}
+.tile.has-ph::after{display:none}
+.lb-card.lb-open{display:block;aspect-ratio:auto;width:min(94vw,560px);max-height:calc(100dvh - 40px);overflow:auto;border-radius:32px;background:var(--surface)!important;padding:22px 20px;color:var(--ink)}
+.lb-card.lb-open .lb-x{position:sticky;float:right;top:0;margin:-6px -6px 0 0}
+.lb-card.lb-open .lb-cap h3{margin-bottom:14px;padding-right:44px}
+.lb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.lb-it{margin:0;min-width:0}
+.lb-ph{display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--bg2,#f3dfe0);box-shadow:var(--raise)}
+.lb-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.lb-nolink{display:grid;place-items:center;color:var(--rose)}
+.lb-it figcaption{display:flex;flex-direction:column;gap:3px;padding:8px 2px 0;font-size:.84rem;overflow-wrap:anywhere}
+.lb-it figcaption small{color:var(--muted)}
+.lb-link{font-weight:700;color:var(--rose);text-decoration:none}
+.ph-prev{display:block;max-width:100%;max-height:160px;border-radius:12px;margin-top:8px;object-fit:cover}
+@media (max-width:420px){.lb-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -972,7 +994,7 @@ body.admin .mf-inbox{display:block}
 
       <!-- galeri -->
       <section class="panel" data-panel="galeri" hidden>
-        <p class="note">Ketuk album untuk membukanya. Foto akan diisi dari dokumentasi kegiatan.</p>
+        <div class="sub-h"><p class="note" style="margin:0">Ketuk album untuk membukanya. Dokumentasi ditambahkan oleh pengurus.</p><button type="button" class="btn adm-only" data-add="gallery" data-fx="none">+ Tambah dokumentasi</button></div>
         <div class="gal" id="gal"></div>
       </section>
 
@@ -1411,8 +1433,8 @@ Array.prototype.forEach.call(document.querySelectorAll('img[data-logo]'),functio
 var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 
 /* =============== data bawaan (juga dipakai sebagai isi awal database) =============== */
-var DEFAULTS={"news": [{"id": "n1", "pinned": true, "date": "2026-12-10", "cat": "Umum", "title": "Selamat datang di rumah digital Affektus Fidelitas", "body": "Kabar, jadwal, tugas, dan kenangan angkatan BK 2025 dikumpulkan di sini."}, {"id": "n2", "pinned": false, "date": "2026-12-09", "cat": "Akademik", "title": "Persiapan UAS: cek jadwal dan ruang", "body": "Pantau jadwal ujian di portal fakultas dan laporkan bentrok ke koordinator kelas."}, {"id": "n3", "pinned": false, "date": "2026-12-07", "cat": "Kas", "title": "Iuran Desember dibuka sampai 15 Desember", "body": "Bayar ke bendahara kelas masing-masing dan simpan bukti transfernya."}, {"id": "n4", "pinned": false, "date": "2026-12-05", "cat": "Organisasi", "title": "Pendataan anggota untuk direktori angkatan", "body": "Kirim nama lengkap dan kelas ke sekretaris agar tampil di panel Anggota."}, {"id": "n5", "pinned": false, "date": "2026-12-02", "cat": "Akademik", "title": "Pengumpulan tugas kelompok lewat platform kuliah", "body": "Satu perwakilan kelompok mengunggah berkas sebelum tenggat."}, {"id": "n6", "pinned": false, "date": "2026-11-28", "cat": "Umum", "title": "Kotak saran angkatan", "body": "Punya ide kegiatan atau keluhan? Sampaikan ke koordinator kelas."}], "events": [{"id": "e1", "date": "2026-12-15", "title": "Iuran kas Desember ditutup", "cat": "Kas", "place": "Bendahara kelas", "time": "23.59"}, {"id": "e2", "date": "2026-12-18", "title": "Batas unggah tugas kelompok", "cat": "Akademik", "place": "Platform kuliah", "time": "23.59"}, {"id": "e3", "date": "2026-12-21", "title": "UAS semester ganjil dimulai", "cat": "Akademik", "place": "Sesuai jadwal fakultas", "time": "08.00"}, {"id": "e4", "date": "2026-12-27", "title": "Rapat evaluasi angkatan", "cat": "Organisasi", "place": "Ruang diskusi BK", "time": "15.00"}, {"id": "e5", "date": "2027-01-09", "title": "Malam keakraban Kelas A dan B", "cat": "Organisasi", "place": "Lokasi menyusul", "time": "18.30"}, {"id": "e6", "date": "2027-02-01", "title": "Kuliah semester genap dimulai", "cat": "Akademik", "place": "Sesuai kalender akademik", "time": "07.30"}], "schedule": [{"id": "sa00", "kelas": "A", "hari": 0, "jam": "08.00–09.40", "mk": "Strategi Pembelajaran BK", "ruang": "R. 2.1"}, {"id": "sa01", "kelas": "A", "hari": 0, "jam": "10.00–11.40", "mk": "Psikologi Perkembangan Anak dan Remaja", "ruang": "R. 2.3"}, {"id": "sa10", "kelas": "A", "hari": 1, "jam": "08.00–10.30", "mk": "Kurikulum Pendidikan Indonesia", "ruang": "R. 1.4"}, {"id": "sa11", "kelas": "A", "hari": 1, "jam": "13.00–14.40", "mk": "Kesehatan Mental", "ruang": "R. 2.1"}, {"id": "sa20", "kelas": "A", "hari": 2, "jam": "09.00–11.30", "mk": "BK Komunitas", "ruang": "R. 3.2"}, {"id": "sa30", "kelas": "A", "hari": 3, "jam": "08.00–09.40", "mk": "Psikologi Perkembangan Anak dan Remaja", "ruang": "R. 2.3"}, {"id": "sa31", "kelas": "A", "hari": 3, "jam": "10.00–11.40", "mk": "Strategi Pembelajaran BK", "ruang": "R. 2.1"}, {"id": "sa40", "kelas": "A", "hari": 4, "jam": "07.30–09.10", "mk": "Kesehatan Mental", "ruang": "R. 2.1"}, {"id": "sb00", "kelas": "B", "hari": 0, "jam": "10.00–11.40", "mk": "Strategi Pembelajaran BK", "ruang": "R. 2.2"}, {"id": "sb01", "kelas": "B", "hari": 0, "jam": "13.00–14.40", "mk": "Psikologi Perkembangan Anak dan Remaja", "ruang": "R. 2.4"}, {"id": "sb10", "kelas": "B", "hari": 1, "jam": "10.40–13.10", "mk": "Kurikulum Pendidikan Indonesia", "ruang": "R. 1.5"}, {"id": "sb11", "kelas": "B", "hari": 1, "jam": "14.00–15.40", "mk": "Kesehatan Mental", "ruang": "R. 2.2"}, {"id": "sb20", "kelas": "B", "hari": 2, "jam": "13.00–15.30", "mk": "BK Komunitas", "ruang": "R. 3.3"}, {"id": "sb30", "kelas": "B", "hari": 3, "jam": "10.00–11.40", "mk": "Psikologi Perkembangan Anak dan Remaja", "ruang": "R. 2.4"}, {"id": "sb31", "kelas": "B", "hari": 3, "jam": "13.00–14.40", "mk": "Strategi Pembelajaran BK", "ruang": "R. 2.2"}, {"id": "sb40", "kelas": "B", "hari": 4, "jam": "09.20–11.00", "mk": "Kesehatan Mental", "ruang": "R. 2.2"}], "tasks": [{"id": "t1", "mk": "Kurikulum Pendidikan Indonesia", "title": "Laporan analisis berita tren kurikulum", "due": "2026-12-16", "tipe": "Individu"}, {"id": "t2", "mk": "Kesehatan Mental", "title": "Laporan kelompok promosi kesehatan mental sekolah", "due": "2026-12-18", "tipe": "Kelompok"}, {"id": "t3", "mk": "Psikologi Perkembangan Anak dan Remaja", "title": "Poster digital perkembangan remaja", "due": "2026-12-19", "tipe": "Individu"}, {"id": "t4", "mk": "Strategi Pembelajaran BK", "title": "Buku kelompok Bab I dan Bab II", "due": "2026-12-20", "tipe": "Kelompok"}, {"id": "t5", "mk": "BK Komunitas", "title": "Laporan project komunitas", "due": "2026-12-23", "tipe": "Kelompok"}], "members": [{"id": "ma01", "name": "Anggota A-01", "kelas": "A"}, {"id": "ma02", "name": "Anggota A-02", "kelas": "A"}, {"id": "ma03", "name": "Anggota A-03", "kelas": "A"}, {"id": "ma04", "name": "Anggota A-04", "kelas": "A"}, {"id": "ma05", "name": "Anggota A-05", "kelas": "A"}, {"id": "ma06", "name": "Anggota A-06", "kelas": "A"}, {"id": "ma07", "name": "Anggota A-07", "kelas": "A"}, {"id": "ma08", "name": "Anggota A-08", "kelas": "A"}, {"id": "ma09", "name": "Anggota A-09", "kelas": "A"}, {"id": "ma10", "name": "Anggota A-10", "kelas": "A"}, {"id": "ma11", "name": "Anggota A-11", "kelas": "A"}, {"id": "ma12", "name": "Anggota A-12", "kelas": "A"}, {"id": "ma13", "name": "Anggota A-13", "kelas": "A"}, {"id": "ma14", "name": "Anggota A-14", "kelas": "A"}, {"id": "ma15", "name": "Anggota A-15", "kelas": "A"}, {"id": "ma16", "name": "Anggota A-16", "kelas": "A"}, {"id": "ma17", "name": "Anggota A-17", "kelas": "A"}, {"id": "ma18", "name": "Anggota A-18", "kelas": "A"}, {"id": "mb01", "name": "Anggota B-01", "kelas": "B"}, {"id": "mb02", "name": "Anggota B-02", "kelas": "B"}, {"id": "mb03", "name": "Anggota B-03", "kelas": "B"}, {"id": "mb04", "name": "Anggota B-04", "kelas": "B"}, {"id": "mb05", "name": "Anggota B-05", "kelas": "B"}, {"id": "mb06", "name": "Anggota B-06", "kelas": "B"}, {"id": "mb07", "name": "Anggota B-07", "kelas": "B"}, {"id": "mb08", "name": "Anggota B-08", "kelas": "B"}, {"id": "mb09", "name": "Anggota B-09", "kelas": "B"}, {"id": "mb10", "name": "Anggota B-10", "kelas": "B"}, {"id": "mb11", "name": "Anggota B-11", "kelas": "B"}, {"id": "mb12", "name": "Anggota B-12", "kelas": "B"}, {"id": "mb13", "name": "Anggota B-13", "kelas": "B"}, {"id": "mb14", "name": "Anggota B-14", "kelas": "B"}, {"id": "mb15", "name": "Anggota B-15", "kelas": "B"}, {"id": "mb16", "name": "Anggota B-16", "kelas": "B"}, {"id": "mb17", "name": "Anggota B-17", "kelas": "B"}, {"id": "mb18", "name": "Anggota B-18", "kelas": "B"}], "officers": [{"id": "o1", "role": "Ketua angkatan", "name": "", "order": 1}, {"id": "o2", "role": "Wakil ketua", "name": "", "order": 2}, {"id": "o3", "role": "Sekretaris", "name": "", "order": 3}, {"id": "o4", "role": "Bendahara", "name": "", "order": 4}, {"id": "o5", "role": "Koordinator Kelas A", "name": "", "order": 5}, {"id": "o6", "role": "Koordinator Kelas B", "name": "", "order": 6}, {"id": "o7", "role": "Divisi akademik", "name": "", "order": 7}, {"id": "o8", "role": "Divisi humas dan media", "name": "", "order": 8}], "finance": [{"id": "f1", "date": "2026-12-06", "desc": "Iuran Desember Kelas B", "amount": 720000}, {"id": "f2", "date": "2026-12-05", "desc": "Iuran Desember Kelas A", "amount": 960000}, {"id": "f3", "date": "2026-12-03", "desc": "Tanda mata dosen tamu", "amount": -350000}, {"id": "f4", "date": "2026-11-20", "desc": "Konsumsi rapat angkatan", "amount": -240000}, {"id": "f5", "date": "2026-11-12", "desc": "Cetak dan fotokopi tugas", "amount": -85000}], "links": [{"id": "l1", "label": "Grup angkatan", "desc": "Tautan grup WhatsApp Kelas A dan Kelas B", "url": "", "order": 1}, {"id": "l2", "label": "Folder materi", "desc": "Tautan Drive bersama untuk materi dan referensi", "url": "", "order": 2}, {"id": "l3", "label": "Instagram angkatan", "desc": "Akun untuk dokumentasi dan info kegiatan", "url": "", "order": 3}, {"id": "l4", "label": "Surel pengurus", "desc": "Alamat untuk keperluan resmi angkatan", "url": "", "order": 4}], "meta": {"demo": true, "kasAwal": 1250000, "iuranBulan": "Desember", "targetA": 1200000, "terkumpulA": 960000, "targetB": 1200000, "terkumpulB": 720000}};
-var COLS=['news','events','schedule','tasks','members','officers','finance','links'];
+var DEFAULTS={"news": [{"id": "n1", "pinned": true, "date": "2026-12-10", "cat": "Umum", "title": "Selamat datang di rumah digital Affektus Fidelitas", "body": "Kabar, jadwal, tugas, dan kenangan angkatan BK 2025 dikumpulkan di sini."}, {"id": "n2", "pinned": false, "date": "2026-12-09", "cat": "Akademik", "title": "Persiapan UAS: cek jadwal dan ruang", "body": "Pantau jadwal ujian di portal fakultas dan laporkan bentrok ke koordinator kelas."}, {"id": "n3", "pinned": false, "date": "2026-12-07", "cat": "Kas", "title": "Iuran Desember dibuka sampai 15 Desember", "body": "Bayar ke bendahara kelas masing-masing dan simpan bukti transfernya."}, {"id": "n4", "pinned": false, "date": "2026-12-05", "cat": "Organisasi", "title": "Pendataan anggota untuk direktori angkatan", "body": "Kirim nama lengkap dan kelas ke sekretaris agar tampil di panel Anggota."}, {"id": "n5", "pinned": false, "date": "2026-12-02", "cat": "Akademik", "title": "Pengumpulan tugas kelompok lewat platform kuliah", "body": "Satu perwakilan kelompok mengunggah berkas sebelum tenggat."}, {"id": "n6", "pinned": false, "date": "2026-11-28", "cat": "Umum", "title": "Kotak saran angkatan", "body": "Punya ide kegiatan atau keluhan? Sampaikan ke koordinator kelas."}], "events": [{"id": "e1", "date": "2026-12-15", "title": "Iuran kas Desember ditutup", "cat": "Kas", "place": "Bendahara kelas", "time": "23.59"}, {"id": "e2", "date": "2026-12-18", "title": "Batas unggah tugas kelompok", "cat": "Akademik", "place": "Platform kuliah", "time": "23.59"}, {"id": "e3", "date": "2026-12-21", "title": "UAS semester ganjil dimulai", "cat": "Akademik", "place": "Sesuai jadwal fakultas", "time": "08.00"}, {"id": "e4", "date": "2026-12-27", "title": "Rapat evaluasi angkatan", "cat": "Organisasi", "place": "Ruang diskusi BK", "time": "15.00"}, {"id": "e5", "date": "2027-01-09", "title": "Malam keakraban Kelas A dan B", "cat": "Organisasi", "place": "Lokasi menyusul", "time": "18.30"}, {"id": "e6", "date": "2027-02-01", "title": "Kuliah semester genap dimulai", "cat": "Akademik", "place": "Sesuai kalender akademik", "time": "07.30"}], "schedule": [{"id": "sa00", "kelas": "A", "hari": 0, "jam": "08.00–09.40", "mk": "Strategi Pembelajaran BK", "ruang": "R. 2.1"}, {"id": "sa01", "kelas": "A", "hari": 0, "jam": "10.00–11.40", "mk": "Psikologi Perkembangan Anak dan Remaja", "ruang": "R. 2.3"}, {"id": "sa10", "kelas": "A", "hari": 1, "jam": "08.00–10.30", "mk": "Kurikulum Pendidikan Indonesia", "ruang": "R. 1.4"}, {"id": "sa11", "kelas": "A", "hari": 1, "jam": "13.00–14.40", "mk": "Kesehatan Mental", "ruang": "R. 2.1"}, {"id": "sa20", "kelas": "A", "hari": 2, "jam": "09.00–11.30", "mk": "BK Komunitas", "ruang": "R. 3.2"}, {"id": "sa30", "kelas": "A", "hari": 3, "jam": "08.00–09.40", "mk": "Psikologi Perkembangan Anak dan Remaja", "ruang": "R. 2.3"}, {"id": "sa31", "kelas": "A", "hari": 3, "jam": "10.00–11.40", "mk": "Strategi Pembelajaran BK", "ruang": "R. 2.1"}, {"id": "sa40", "kelas": "A", "hari": 4, "jam": "07.30–09.10", "mk": "Kesehatan Mental", "ruang": "R. 2.1"}, {"id": "sb00", "kelas": "B", "hari": 0, "jam": "10.00–11.40", "mk": "Strategi Pembelajaran BK", "ruang": "R. 2.2"}, {"id": "sb01", "kelas": "B", "hari": 0, "jam": "13.00–14.40", "mk": "Psikologi Perkembangan Anak dan Remaja", "ruang": "R. 2.4"}, {"id": "sb10", "kelas": "B", "hari": 1, "jam": "10.40–13.10", "mk": "Kurikulum Pendidikan Indonesia", "ruang": "R. 1.5"}, {"id": "sb11", "kelas": "B", "hari": 1, "jam": "14.00–15.40", "mk": "Kesehatan Mental", "ruang": "R. 2.2"}, {"id": "sb20", "kelas": "B", "hari": 2, "jam": "13.00–15.30", "mk": "BK Komunitas", "ruang": "R. 3.3"}, {"id": "sb30", "kelas": "B", "hari": 3, "jam": "10.00–11.40", "mk": "Psikologi Perkembangan Anak dan Remaja", "ruang": "R. 2.4"}, {"id": "sb31", "kelas": "B", "hari": 3, "jam": "13.00–14.40", "mk": "Strategi Pembelajaran BK", "ruang": "R. 2.2"}, {"id": "sb40", "kelas": "B", "hari": 4, "jam": "09.20–11.00", "mk": "Kesehatan Mental", "ruang": "R. 2.2"}], "tasks": [{"id": "t1", "mk": "Kurikulum Pendidikan Indonesia", "title": "Laporan analisis berita tren kurikulum", "due": "2026-12-16", "tipe": "Individu"}, {"id": "t2", "mk": "Kesehatan Mental", "title": "Laporan kelompok promosi kesehatan mental sekolah", "due": "2026-12-18", "tipe": "Kelompok"}, {"id": "t3", "mk": "Psikologi Perkembangan Anak dan Remaja", "title": "Poster digital perkembangan remaja", "due": "2026-12-19", "tipe": "Individu"}, {"id": "t4", "mk": "Strategi Pembelajaran BK", "title": "Buku kelompok Bab I dan Bab II", "due": "2026-12-20", "tipe": "Kelompok"}, {"id": "t5", "mk": "BK Komunitas", "title": "Laporan project komunitas", "due": "2026-12-23", "tipe": "Kelompok"}], "members": [{"id": "ma01", "name": "Anggota A-01", "kelas": "A"}, {"id": "ma02", "name": "Anggota A-02", "kelas": "A"}, {"id": "ma03", "name": "Anggota A-03", "kelas": "A"}, {"id": "ma04", "name": "Anggota A-04", "kelas": "A"}, {"id": "ma05", "name": "Anggota A-05", "kelas": "A"}, {"id": "ma06", "name": "Anggota A-06", "kelas": "A"}, {"id": "ma07", "name": "Anggota A-07", "kelas": "A"}, {"id": "ma08", "name": "Anggota A-08", "kelas": "A"}, {"id": "ma09", "name": "Anggota A-09", "kelas": "A"}, {"id": "ma10", "name": "Anggota A-10", "kelas": "A"}, {"id": "ma11", "name": "Anggota A-11", "kelas": "A"}, {"id": "ma12", "name": "Anggota A-12", "kelas": "A"}, {"id": "ma13", "name": "Anggota A-13", "kelas": "A"}, {"id": "ma14", "name": "Anggota A-14", "kelas": "A"}, {"id": "ma15", "name": "Anggota A-15", "kelas": "A"}, {"id": "ma16", "name": "Anggota A-16", "kelas": "A"}, {"id": "ma17", "name": "Anggota A-17", "kelas": "A"}, {"id": "ma18", "name": "Anggota A-18", "kelas": "A"}, {"id": "mb01", "name": "Anggota B-01", "kelas": "B"}, {"id": "mb02", "name": "Anggota B-02", "kelas": "B"}, {"id": "mb03", "name": "Anggota B-03", "kelas": "B"}, {"id": "mb04", "name": "Anggota B-04", "kelas": "B"}, {"id": "mb05", "name": "Anggota B-05", "kelas": "B"}, {"id": "mb06", "name": "Anggota B-06", "kelas": "B"}, {"id": "mb07", "name": "Anggota B-07", "kelas": "B"}, {"id": "mb08", "name": "Anggota B-08", "kelas": "B"}, {"id": "mb09", "name": "Anggota B-09", "kelas": "B"}, {"id": "mb10", "name": "Anggota B-10", "kelas": "B"}, {"id": "mb11", "name": "Anggota B-11", "kelas": "B"}, {"id": "mb12", "name": "Anggota B-12", "kelas": "B"}, {"id": "mb13", "name": "Anggota B-13", "kelas": "B"}, {"id": "mb14", "name": "Anggota B-14", "kelas": "B"}, {"id": "mb15", "name": "Anggota B-15", "kelas": "B"}, {"id": "mb16", "name": "Anggota B-16", "kelas": "B"}, {"id": "mb17", "name": "Anggota B-17", "kelas": "B"}, {"id": "mb18", "name": "Anggota B-18", "kelas": "B"}], "officers": [{"id": "o1", "role": "Ketua angkatan", "name": "", "order": 1}, {"id": "o2", "role": "Wakil ketua", "name": "", "order": 2}, {"id": "o3", "role": "Sekretaris", "name": "", "order": 3}, {"id": "o4", "role": "Bendahara", "name": "", "order": 4}, {"id": "o5", "role": "Koordinator Kelas A", "name": "", "order": 5}, {"id": "o6", "role": "Koordinator Kelas B", "name": "", "order": 6}, {"id": "o7", "role": "Divisi akademik", "name": "", "order": 7}, {"id": "o8", "role": "Divisi humas dan media", "name": "", "order": 8}], "finance": [{"id": "f1", "date": "2026-12-06", "desc": "Iuran Desember Kelas B", "amount": 720000}, {"id": "f2", "date": "2026-12-05", "desc": "Iuran Desember Kelas A", "amount": 960000}, {"id": "f3", "date": "2026-12-03", "desc": "Tanda mata dosen tamu", "amount": -350000}, {"id": "f4", "date": "2026-11-20", "desc": "Konsumsi rapat angkatan", "amount": -240000}, {"id": "f5", "date": "2026-11-12", "desc": "Cetak dan fotokopi tugas", "amount": -85000}], "links": [{"id": "l1", "label": "Grup angkatan", "desc": "Tautan grup WhatsApp Kelas A dan Kelas B", "url": "", "order": 1}, {"id": "l2", "label": "Folder materi", "desc": "Tautan Drive bersama untuk materi dan referensi", "url": "", "order": 2}, {"id": "l3", "label": "Instagram angkatan", "desc": "Akun untuk dokumentasi dan info kegiatan", "url": "", "order": 3}, {"id": "l4", "label": "Surel pengurus", "desc": "Alamat untuk keperluan resmi angkatan", "url": "", "order": 4}], "gallery": [], "meta": {"demo": true, "kasAwal": 1250000, "iuranBulan": "Desember", "targetA": 1200000, "terkumpulA": 960000, "targetB": 1200000, "terkumpulB": 720000}};
+var COLS=['news','events','schedule','tasks','members','officers','finance','links','gallery'];
 var DAYS=['Senin','Selasa','Rabu','Kamis','Jumat'];
 var CATS=['Umum','Akademik','Kas','Organisasi'];
 var ALBUM=[['t1 g1','Pengukuhan angkatan'],['t2 g2','Hari pertama kuliah'],['t3 g3','Kelas A'],['t4 g4','Kunjungan lapangan'],['t5 g5','Kelas B dan malam keakraban']];
@@ -1600,7 +1622,7 @@ function renderNews(anim){
   f.innerHTML=cats.map(function(c){return '<button type="button" class="chip" data-c="'+esc(c)+'" aria-pressed="'+(c===nFilter)+'">'+esc(c)+'</button>'}).join('');
   var items=S.news.filter(function(n){return nFilter==='Semua'||n.cat===nFilter}).sort(function(a,b){return (b.pinned?1:0)-(a.pinned?1:0)||(parse(b.date)-parse(a.date))});
   box.innerHTML=items.length?items.map(function(n){
-    return '<article class="n-item'+(n.pinned?' feat':'')+'" data-cat="'+esc(n.cat)+'" data-d="'+esc(FMT.format(parse(n.date)))+'">'+dateCrest(parse(n.date))+'<div><div class="n-meta"><span class="tag">'+esc(n.cat)+'</span>'+(n.pinned?'<span class="tag alt">'+ic('pin')+' Disematkan</span>':'')+(diff(parse(n.date))>=-3&&diff(parse(n.date))<=0?'<span class="tag new">Baru</span>':'')+'</div><h3>'+esc(n.title)+'</h3><p>'+esc(n.body)+'</p>'+ctl('news',n.id)+'</div></article>'}).join(''):'<div class="empty">Belum ada kabar.</div>';
+    return '<article class="n-item'+(n.pinned?' feat':'')+'" data-cat="'+esc(n.cat)+'" data-d="'+esc(FMT.format(parse(n.date)))+'">'+dateCrest(parse(n.date))+'<div><div class="n-meta"><span class="tag">'+esc(n.cat)+'</span>'+(n.pinned?'<span class="tag alt">'+ic('pin')+' Disematkan</span>':'')+(diff(parse(n.date))>=-3&&diff(parse(n.date))<=0?'<span class="tag new">Baru</span>':'')+'</div><h3>'+esc(n.title)+'</h3><p>'+esc(n.body)+'</p>'+(/^https:\/\//i.test(n.url||'')?'<a class="n-link" href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(n.linkLabel||'Buka tautan')+' '+ic('arrow')+'</a>':'')+ctl('news',n.id)+'</div></article>'}).join(''):'<div class="empty">Belum ada kabar.</div>';
   if(anim)rise(box);
 }
 $('#news-filter').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;nFilter=b.dataset.c;renderNews(true)});
@@ -2089,11 +2111,44 @@ function animatePay(){
 
 /* =============== galeri + lightbox =============== */
 var PAT='<svg class="pat" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+[88,68,48,30].map(function(s,i){return '<use href="#heart-line" style="--k:'+i+'" x="'+(50-s/2)+'" y="'+(46-s/2)+'" width="'+s+'" height="'+s+'" opacity="'+(1-i*.15)+'"/>'}).join('')+'</svg>';
+var curAlbum=null;
+var PHOTO={cache:{},
+  up:async function(blob){var as=null;try{if(window.claude)as=await window.claude.use('assets')}catch(e){as=null}if(!as){var er=new Error('no_assets');er.code='no_assets';throw er}var r=await as.upload(blob);return{img:r.url,imgId:r.id}},
+  rm:async function(it){if(!it||!it.imgId)return;try{var as=window.claude?await window.claude.use('assets'):null;if(as)await as.delete(it.imgId)}catch(e){}}};
+function imgSrc(p){p=String(p||'');if(PHOTO.cache[p])return PHOTO.cache[p];if(/^https:\/\//i.test(p)||/^\/_blob\/[0-9a-f]{32}$/.test(p)||/^foto\/[\w-]+\.jpg$/.test(p))return p;return ''}
+function shrinkImg(file){return new Promise(function(ok,no){
+  function bad(){var e=new Error('bad_img');e.code='bad_img';no(e)}
+  if(!/^image\//.test(file.type||'')){bad();return}
+  var u=URL.createObjectURL(file),im=new Image();
+  im.onload=function(){
+    var m=1400,r=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*r)),h=Math.max(1,Math.round(im.naturalHeight*r));
+    var c=document.createElement('canvas');c.width=w;c.height=h;var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);
+    c.toBlob(function(b){b?ok(b):bad()},'image/jpeg',.82)};
+  im.onerror=function(){URL.revokeObjectURL(u);bad()};im.src=u})}
+function galItems(name){return S.gallery.filter(function(x){return x.album===name}).sort(function(a,b){return String(b.date||'')>String(a.date||'')?1:-1})}
+var lbfill=null;
+function renderGal(){
+  var box=$('#gal');if(!box)return;
+  box.innerHTML=ALBUM.map(function(a){
+    var its=galItems(a[1]),cover=its.filter(function(x){return imgSrc(x.img)})[0];
+    return '<button type="button" class="tile '+a[0]+(cover?' has-ph':'')+'" data-fx="hearts" data-cls="'+a[0].split(' ')[1]+'" data-t="'+a[1]+'" aria-label="Buka album '+a[1]+'">'+(cover?'<img class="ph" src="'+esc(imgSrc(cover.img))+'" alt="" loading="lazy">':PAT)+'<span class="cap"><b>'+a[1]+'</b><small>'+(its.length?its.length+' dokumentasi':'Album menyusul')+'</small></span></button>'}).join('');
+  if(lbfill)lbfill();
+}
 (function(){
-  $('#gal').innerHTML=ALBUM.map(function(a){return '<button type="button" class="tile '+a[0]+'" data-fx="hearts" data-cls="'+a[0].split(' ')[1]+'" data-t="'+a[1]+'" aria-label="Buka album '+a[1]+'">'+PAT+'<span class="cap"><b>'+a[1]+'</b><small>Album menyusul</small></span></button>'}).join('');
-  var lb=null,from=null;
+  var lb=null,from=null,cls='';
+  function html(){
+    var its=galItems(curAlbum),open=its.length>0;
+    var body=open?'<div class="lb-grid">'+its.map(function(x){
+      var src=imgSrc(x.img),ok=/^https:\/\//i.test(x.url||'');
+      var im=src?'<a class="lb-ph" href="'+esc(src)+'" target="_blank" rel="noopener"><img src="'+esc(src)+'" alt="'+esc(x.title||curAlbum)+'" loading="lazy"></a>':'<div class="lb-ph lb-nolink">'+ic('image')+'</div>';
+      return '<figure class="lb-it">'+im+'<figcaption>'+(x.title?'<b>'+esc(x.title)+'</b>':'')+(x.date?'<small>'+esc(FMT.format(parse(x.date)))+'</small>':'')+(ok?'<a class="lb-link" href="'+esc(x.url)+'" target="_blank" rel="noopener">Buka tautan '+ic('arrow')+'</a>':'')+ctl('gallery',x.id)+'</figcaption></figure>'}).join('')+'</div>':'<p>Foto akan ditambahkan oleh pengurus dari dokumentasi kegiatan.</p>';
+    return {c:'lb-card '+cls+(open?' lb-open':''),h:'<button type="button" class="icon-btn lb-x" data-fx="none" aria-label="Tutup album">'+ic('x')+'</button>'+(open?'':PAT)+'<div class="lb-cap"><h3>'+esc(curAlbum)+'</h3>'+body+'<button type="button" class="btn adm-only" data-add="gallery" data-fx="none">+ Tambah ke album ini</button></div>'};
+  }
+  lbfill=function(){
+    if(!lb||!curAlbum)return;var card=lb.firstChild,r=html();card.className=r.c;card.innerHTML=r.h;
+  };
   function close(){
-    if(!lb)return;var el=lb,card=el.firstChild;lb=null;
+    if(!lb)return;var el=lb,card=el.firstChild;lb=null;curAlbum=null;
     if(RM||!from){el.remove();return}
     var to=card.getBoundingClientRect(),dx=from.left-to.left,dy=from.top-to.top,sx=from.width/to.width,sy=from.height/to.height;
     card.animate([{transform:'none'},{transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')'}],{duration:420,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'});
@@ -2101,9 +2156,10 @@ var PAT='<svg class="pat" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid sl
   }
   $('#gal').addEventListener('click',function(e){
     var t=e.target.closest('.tile');if(!t||lb)return;
-    from=t.getBoundingClientRect();
+    from=t.getBoundingClientRect();cls=t.dataset.cls;curAlbum=t.dataset.t;
     lb=document.createElement('div');lb.className='lb';
-    lb.innerHTML='<div class="lb-card '+t.dataset.cls+'" role="dialog" aria-modal="true" aria-label="Album '+t.dataset.t+'"><button type="button" class="icon-btn lb-x" data-fx="none" aria-label="Tutup album">'+ic('x')+'</button>'+PAT+'<div class="lb-cap"><h3>'+t.dataset.t+'</h3><p>Foto akan ditambahkan oleh pengurus dari dokumentasi kegiatan.</p></div></div>';
+    var r=html();
+    lb.innerHTML='<div class="'+r.c+'" role="dialog" aria-modal="true" aria-label="Album '+esc(curAlbum)+'">'+r.h+'</div>';
     document.body.appendChild(lb);
     var card=lb.firstChild;
     if(!RM){
@@ -2114,7 +2170,7 @@ var PAT='<svg class="pat" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid sl
     $('.lb-x',lb).focus();
     lb.addEventListener('click',function(ev){if(ev.target===lb||ev.target.closest('.lb-x'))close()});
   });
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!(modal&&!modal.hidden))close()});
 })();
 
 /* =============== tentang =============== */
@@ -2165,7 +2221,7 @@ function heroStats(){
     tugas:[[left,'belum selesai'],[S.tasks.length-left,'selesai']],
     anggota:[[S.members.length,'anggota'],[ma,'Kelas A'],[mb,'Kelas B']],
     kas:[[RP.format(num(S.meta.kasAwal)+inn-out),'saldo']],
-    galeri:[[ALBUM.length,'album']],
+    galeri:[[S.gallery.length,'dokumentasi'],[ALBUM.length,'album']],
     tentang:[[S.officers.length,'jabatan'],[S.links.length,'kanal']]
   };
   Object.keys(H).forEach(function(k){var el=$('.p-hero[data-p-h="'+k+'"] .p-stats');if(el)el.innerHTML=H[k].map(function(x){return '<span class="p-stat"><b'+(typeof x[0]==='number'?' data-n="'+x[0]+'"':'')+'>'+esc(x[0])+'</b>'+esc(x[1])+'</span>'}).join('')});
@@ -2175,7 +2231,7 @@ function heroStats(){
 var rq=0;
 function renderAll(){
   document.body.classList.toggle('is-demo',!!S.meta.demo);
-  heroStats();menfessState();renderHome();renderTicker();renderNews(false);renderAgenda();renderJadwal(false);renderTasks(false);renderMembers(false);renderKas();renderAbout();
+  heroStats();menfessState();renderHome();renderTicker();renderNews(false);renderAgenda();renderJadwal(false);renderTasks(false);renderMembers(false);renderKas();renderAbout();renderGal();
 }
 function renderSoon(){if(rq)return;rq=requestAnimationFrame(function(){rq=0;renderAll()})}
 
@@ -2242,6 +2298,8 @@ var FORMS={
     {k:'cat',l:'Kategori',t:'select',o:CATS},
     {k:'date',l:'Tanggal',t:'date',req:1},
     {k:'body',l:'Isi singkat',t:'textarea',max:500},
+    {k:'url',l:'Tautan (opsional, https://...)',t:'url',max:300,ph:'https://'},
+    {k:'linkLabel',l:'Tulisan tombol tautan (opsional)',t:'text',max:40,ph:'Buka tautan'},
     {k:'pinned',l:'Sematkan di beranda',t:'check'}],
     def:function(){return{cat:'Umum',date:key(today),pinned:false}}},
   events:{label:'agenda',fields:[
@@ -2280,6 +2338,13 @@ var FORMS={
     def:function(){return{date:key(today),jenis:'masuk'}},
     toForm:function(it){return{date:it.date,desc:it.desc,jenis:num(it.amount)<0?'keluar':'masuk',amount:Math.abs(num(it.amount))}},
     fromForm:function(d){return{date:d.date,desc:d.desc,amount:d.jenis==='keluar'?-d.amount:d.amount}}},
+  gallery:{label:'dokumentasi',fields:[
+    {k:'album',l:'Album',t:'select',o:ALBUM.map(function(a){return a[1]})},
+    {k:'title',l:'Keterangan',t:'text',max:140,ph:'Misalnya: Foto bersama setelah pengukuhan'},
+    {k:'date',l:'Tanggal kegiatan',t:'date'},
+    {k:'img',l:'Foto (JPG atau PNG)',t:'photo'},
+    {k:'url',l:'Tautan dokumentasi lain (opsional, https://...)',t:'url',max:300,ph:'https://'}],
+    def:function(){return{album:curAlbum||ALBUM[0][1],date:key(today)}}},
   links:{label:'tautan',fields:[
     {k:'label',l:'Nama tautan',t:'text',req:1,max:80},
     {k:'desc',l:'Keterangan',t:'text',max:160},
@@ -2299,6 +2364,7 @@ var SETTINGS=[
 var modal=$('#modal'),mcard=$('.modal-card',modal),lastFocus=null;
 function fieldHtml(f,v){
   var id='f_'+f.k,val=v==null?'':v;
+  if(f.t==='photo'){var cur=imgSrc(v);return '<label class="fld" for="'+id+'"><span>'+esc(f.l)+'</span><input id="'+id+'" type="file" accept="image/*">'+(cur?'<img class="ph-prev" src="'+esc(cur)+'" alt="Foto saat ini"><small class="note">Foto sudah ada. Pilih file baru kalau ingin menggantinya.</small>':'')+'</label>'}
   if(f.t==='check')return '<label class="fld chk"><input type="checkbox" id="'+id+'"'+(v?' checked':'')+'><span>'+esc(f.l)+'</span></label>';
   var inner;
   if(f.t==='select')inner='<select id="'+id+'">'+f.o.map(function(o){var ov=Array.isArray(o)?o[0]:o,ol=Array.isArray(o)?o[1]:o;return '<option value="'+esc(ov)+'"'+(String(ov)===String(val)?' selected':'')+'>'+esc(ol)+'</option>'}).join('')+'</select>';
@@ -2310,6 +2376,7 @@ function collect(fields){
   var out={};
   for(var i=0;i<fields.length;i++){
     var f=fields[i],el=document.getElementById('f_'+f.k),v;
+    if(f.t==='photo')continue;
     if(f.t==='check'){v=!!el.checked}
     else{
       v=String(el.value==null?'':el.value).trim();
@@ -2344,7 +2411,7 @@ function maxOrder(col){return S[col].reduce(function(m,x){return Math.max(m,num(
 function saved(btn,msg){
   var c=btn?center(btn):{x:innerWidth/2,y:innerHeight/2};
   ring(c.x,c.y);burst(c.x,c.y,{n:14,kinds:['heart','spark','petal'],dist:96,size:16});
-  toast(msg||'Tersimpan.');closeModal();
+  toast((msg||'Tersimpan.')+(typeof MF_GH!=='undefined'?' Perubahan tampil di perangkat lain sekitar 1 menit lagi.':''));closeModal();
 }
 function openForm(kind,id){
   var F=FORMS[kind],item=id?S[kind].filter(function(x){return x.id===id})[0]:null;
@@ -2357,9 +2424,32 @@ function openForm(kind,id){
     if(item&&item.order!=null)data.order=item.order;
     else if(kind==='officers'||kind==='links')data.order=maxOrder(kind)+1;
     var docId=item?item.id:genId(kind.charAt(0));
+    if(kind==='gallery'){gallerySave(item,data,docId);return}
     var ok=$('#m-ok');ok.disabled=true;showErr('');
     DB.doc(kind+'/'+docId).set(data).then(function(){saved(ok,item?'Perubahan tersimpan.':'Ditambahkan.')},function(err){ok.disabled=false;showErr(failMsg(err))});
   });
+}
+async function gallerySave(item,data,docId){
+  var ok=$('#m-ok'),inp=$('#f_img'),file=inp&&inp.files&&inp.files[0];
+  if(!file&&!(item&&item.img)&&!data.url){showErr('Pilih foto atau isi tautan dokumentasi.');return}
+  ok.disabled=true;showErr('');
+  try{
+    var old=null;
+    if(file){
+      ok.textContent='Mengunggah foto...';
+      var blob=await shrinkImg(file),up=await PHOTO.up(blob,docId);
+      data.img=up.img;if(up.imgId)data.imgId=up.imgId;
+      if(item&&item.img)old=item;
+    }else if(item&&item.img){data.img=item.img;if(item.imgId)data.imgId=item.imgId}
+    if(item&&item.order!=null)data.order=item.order;
+    ok.textContent='Menyimpan...';
+    await DB.doc('gallery/'+docId).set(data);
+    if(old)PHOTO.rm(old).catch(function(){});
+    ok.textContent='Simpan';saved(ok,item?'Perubahan tersimpan.':'Dokumentasi ditambahkan.');
+  }catch(err){
+    ok.disabled=false;ok.textContent='Simpan';
+    showErr(err&&err.code==='bad_img'?'Foto tidak bisa dibaca. Pakai file JPG atau PNG.':err&&err.code==='no_assets'?'Unggah foto belum aktif di versi ini. Isi tautan dokumentasi saja.':failMsg(err));
+  }
 }
 function openBulk(){
   var body=fieldHtml({k:'kelas',l:'Kelas',t:'select',o:['A','B']},'A')+'<label class="fld" for="f_names"><span>Daftar nama (satu nama per baris)</span><textarea id="f_names" rows="8" maxlength="6000" placeholder="Nama pertama&#10;Nama kedua"></textarea></label>';
@@ -2389,8 +2479,9 @@ function openSettings(){
 }
 function doDelete(btn){
   var p=btn.dataset.del.split(':'),col=p[0],id=p[1];
+  var gone=S[col]&&S[col].filter(function(x){return x.id===id})[0];
   btn.disabled=true;
-  DB.doc(col+'/'+id).delete().then(function(){toast('Dihapus.')},function(err){btn.disabled=false;btn.classList.remove('confirm');btn.textContent='Hapus';toast(failMsg(err))});
+  DB.doc(col+'/'+id).delete().then(function(){if(col==='gallery'&&gone)PHOTO.rm(gone).catch(function(){});toast('Dihapus.')},function(err){btn.disabled=false;btn.classList.remove('confirm');btn.textContent='Hapus';toast(failMsg(err))});
 }
 function setAdmin(on){
   ADMIN=!!on&&CAN;
@@ -2458,6 +2549,7 @@ function mutate(fn){
       fn(d);
       return putRemote(d,r.sha).then(function(res){
         GH.last={sha:(res&&res.content&&res.content.sha)||null,data:d};
+        try{localStorage.setItem('af-pend',JSON.stringify({t:Date.now(),data:d,ph:PHOTO.pend||{}}))}catch(e1){try{localStorage.setItem('af-pend',JSON.stringify({t:Date.now(),data:d,ph:{}}))}catch(e2){}}
         if(!GH.last.sha)GH.last=null;
         applyData(d);
       },function(e){
@@ -2469,6 +2561,26 @@ function mutate(fn){
   }
   var p=GH.q.then(function(){return run(4)});GH.q=p.catch(function(){});return p;
 }
+function qrun(fn){var p=GH.q.then(fn);GH.q=p.catch(function(){});return p}
+PHOTO.pend={};
+PHOTO.up=function(blob,docId){
+  return qrun(function(){
+    var name='foto/'+docId+'-'+Date.now().toString(36)+'.jpg';
+    return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1])};r.onerror=no;r.readAsDataURL(blob)}).then(function(b64){
+      PHOTO.pend[name]='data:image/jpeg;base64,'+b64;
+      return ghFetch('/repos/'+GH.repo+'/contents/'+name,{method:'PUT',body:JSON.stringify({message:'Tambah foto dokumentasi',content:b64,branch:GH.branch})});
+    }).then(function(){PHOTO.cache[name]=URL.createObjectURL(blob);return{img:name}});
+  });
+};
+PHOTO.rm=function(it){
+  if(!it||!/^foto\/[\w-]+\.jpg$/.test(it.img||''))return Promise.resolve();
+  return qrun(function(){
+    var p='/repos/'+GH.repo+'/contents/'+it.img;
+    return ghFetch(p+'?ref='+encodeURIComponent(GH.branch)+'&_='+Date.now()).then(function(j){
+      return ghFetch(p,{method:'DELETE',body:JSON.stringify({message:'Hapus foto dokumentasi',sha:j.sha,branch:GH.branch})});
+    }).catch(function(){});
+  });
+};
 DB={
   doc:function(path){
     var p=path.split('/'),col=p[0],id=p[1];
@@ -2535,7 +2647,17 @@ function menfessSend(p){
 (function(){
   $('#mf-list').innerHTML='<li class="empty">Di versi GitHub, menfess diterima lewat layanan formulir (misalnya Formspree) ke email admin, bukan dibaca di sini.</li>';$('#mf-n').hidden=true;$('#mf-manual').hidden=false;
   $('#adminbtn').hidden=false;setAdmin(false);
-  fetch('data.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(!GH.ok)applyData(d)}).catch(function(){});
+  var hm=location.hostname.match(/^([^.]+)\.github\.io$/i),seg=location.pathname.split('/').filter(Boolean)[0];
+  function viaApi(){return fetch('https://api.github.com/repos/'+hm[1]+'/'+seg+'/contents/data.json',{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+  function viaFile(){return fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+  var pend=null;
+  try{pend=JSON.parse(localStorage.getItem('af-pend')||'null')}catch(e0){pend=null}
+  if(pend&&pend.data&&Date.now()-pend.t<240000){
+    Object.keys(pend.ph||{}).forEach(function(k){PHOTO.cache[k]=pend.ph[k]});
+    applyData(pend.data);
+  }else{
+    (hm&&seg&&!/\.html?$/i.test(seg)?viaApi().catch(viaFile):viaFile()).then(function(d){if(!GH.ok)applyData(d)}).catch(function(){});
+  }
 })();
 
 /* =============== tema =============== */
