@@ -261,14 +261,6 @@
  ],
  "schedule": [
   {
-   "id": "sa00",
-   "kelas": "A",
-   "hari": 0,
-   "jam": "08.00–09.40",
-   "mk": "Strategi Pembelajaran BK",
-   "ruang": "R. 2.1"
-  },
-  {
    "id": "sa01",
    "kelas": "A",
    "hari": 0,
