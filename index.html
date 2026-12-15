@@ -2436,10 +2436,10 @@ function ghErr(status){var e=new Error('http '+status);e.status=status;e.code=(s
 function ghFetch(path,opt){
   opt=opt||{};var h={Accept:'application/vnd.github+json'};if(GH.token)h.Authorization='Bearer '+GH.token;
   if(opt.body)h['Content-Type']='application/json';
-  return fetch('https://api.github.com'+path,{method:opt.method||'GET',headers:h,body:opt.body}).then(function(r){if(!r.ok)throw ghErr(r.status);return r.json()},function(err){if(err&&err.code)throw err;var e=new Error('net');e.code='network';throw e});
+  return fetch('https://api.github.com'+path,{method:opt.method||'GET',headers:h,body:opt.body,cache:'no-store'}).then(function(r){if(!r.ok)throw ghErr(r.status);return r.json()},function(err){if(err&&err.code)throw err;var e=new Error('net');e.code='network';throw e});
 }
 function getRemote(){
-  return ghFetch('/repos/'+GH.repo+'/contents/data.json?ref='+encodeURIComponent(GH.branch)).then(function(j){
+  return ghFetch('/repos/'+GH.repo+'/contents/data.json?ref='+encodeURIComponent(GH.branch)+'&_='+Date.now()).then(function(j){
     var txt=new TextDecoder().decode(b64d(String(j.content||'').replace(/\s/g,'')));
     return{sha:j.sha,data:JSON.parse(txt)};
   });
@@ -2450,13 +2450,24 @@ function putRemote(d,sha){
 }
 function applyData(d){COLS.forEach(function(c){S[c]=Array.isArray(d[c])?d[c]:[]});S.meta=Object.assign({},DEFAULTS.meta,d.meta||{});renderSoon()}
 function mutate(fn){
+  function fresh(){GH.last=null;return getRemote()}
   function run(tries){
-    return getRemote().then(function(r){
-      fn(r.data);
-      return putRemote(r.data,r.sha).then(function(){applyData(r.data)},function(e){if(e.code==='conflict'&&tries>0)return run(tries-1);throw e});
+    var src=GH.last?Promise.resolve(GH.last):getRemote();
+    return src.then(function(r){
+      var d=JSON.parse(JSON.stringify(r.data));
+      fn(d);
+      return putRemote(d,r.sha).then(function(res){
+        GH.last={sha:(res&&res.content&&res.content.sha)||null,data:d};
+        if(!GH.last.sha)GH.last=null;
+        applyData(d);
+      },function(e){
+        GH.last=null;
+        if(e.code==='conflict'&&tries>0)return new Promise(function(ok){setTimeout(ok,700)}).then(function(){return run(tries-1)});
+        throw e;
+      });
     });
   }
-  var p=GH.q.then(function(){return run(2)});GH.q=p.catch(function(){});return p;
+  var p=GH.q.then(function(){return run(4)});GH.q=p.catch(function(){});return p;
 }
 DB={
   doc:function(path){
