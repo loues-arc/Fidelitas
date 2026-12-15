@@ -391,13 +391,6 @@
  ],
  "tasks": [
   {
-   "id": "t4",
-   "mk": "Strategi Pembelajaran BK",
-   "title": "Buku kelompok Bab I dan Bab II",
-   "due": "2026-12-20",
-   "tipe": "Kelompok"
-  },
-  {
    "id": "t5",
    "mk": "BK Komunitas",
    "title": "Laporan project komunitas",
