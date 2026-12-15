@@ -1,0 +1,780 @@
+{
+ "news": [
+  {
+   "id": "n1",
+   "pinned": true,
+   "date": "2026-12-10",
+   "cat": "Umum",
+   "title": "Selamat datang di rumah digital Affektus Fidelitas",
+   "body": "Kabar, jadwal, tugas, dan kenangan angkatan BK 2025 dikumpulkan di sini."
+  },
+  {
+   "id": "n2",
+   "pinned": false,
+   "date": "2026-12-09",
+   "cat": "Akademik",
+   "title": "Persiapan UAS: cek jadwal dan ruang",
+   "body": "Pantau jadwal ujian di portal fakultas dan laporkan bentrok ke koordinator kelas."
+  },
+  {
+   "id": "n3",
+   "pinned": false,
+   "date": "2026-12-07",
+   "cat": "Kas",
+   "title": "Iuran Desember dibuka sampai 15 Desember",
+   "body": "Bayar ke bendahara kelas masing-masing dan simpan bukti transfernya."
+  },
+  {
+   "id": "n4",
+   "pinned": false,
+   "date": "2026-12-05",
+   "cat": "Organisasi",
+   "title": "Pendataan anggota untuk direktori angkatan",
+   "body": "Kirim nama lengkap dan kelas ke sekretaris agar tampil di panel Anggota."
+  },
+  {
+   "id": "n5",
+   "pinned": false,
+   "date": "2026-12-02",
+   "cat": "Akademik",
+   "title": "Pengumpulan tugas kelompok lewat platform kuliah",
+   "body": "Satu perwakilan kelompok mengunggah berkas sebelum tenggat."
+  },
+  {
+   "id": "n6",
+   "pinned": false,
+   "date": "2026-11-28",
+   "cat": "Umum",
+   "title": "Kotak saran angkatan",
+   "body": "Punya ide kegiatan atau keluhan? Sampaikan ke koordinator kelas."
+  }
+ ],
+ "events": [
+  {
+   "id": "e1",
+   "date": "2026-12-15",
+   "title": "Iuran kas Desember ditutup",
+   "cat": "Kas",
+   "place": "Bendahara kelas",
+   "time": "23.59"
+  },
+  {
+   "id": "e2",
+   "date": "2026-12-18",
+   "title": "Batas unggah tugas kelompok",
+   "cat": "Akademik",
+   "place": "Platform kuliah",
+   "time": "23.59"
+  },
+  {
+   "id": "e3",
+   "date": "2026-12-21",
+   "title": "UAS semester ganjil dimulai",
+   "cat": "Akademik",
+   "place": "Sesuai jadwal fakultas",
+   "time": "08.00"
+  },
+  {
+   "id": "e4",
+   "date": "2026-12-27",
+   "title": "Rapat evaluasi angkatan",
+   "cat": "Organisasi",
+   "place": "Ruang diskusi BK",
+   "time": "15.00"
+  },
+  {
+   "id": "e5",
+   "date": "2027-01-09",
+   "title": "Malam keakraban Kelas A dan B",
+   "cat": "Organisasi",
+   "place": "Lokasi menyusul",
+   "time": "18.30"
+  },
+  {
+   "id": "e6",
+   "date": "2027-02-01",
+   "title": "Kuliah semester genap dimulai",
+   "cat": "Akademik",
+   "place": "Sesuai kalender akademik",
+   "time": "07.30"
+  },
+  {
+   "id": "lib20270101",
+   "title": "Tahun Baru 2027 Masehi",
+   "cat": "Libur nasional",
+   "date": "2027-01-01",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20270105",
+   "title": "Isra Mikraj Nabi Muhammad SAW",
+   "cat": "Libur nasional",
+   "date": "2027-01-05",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20270205",
+   "title": "Cuti bersama Tahun Baru Imlek 2578 Kongzili",
+   "cat": "Cuti bersama",
+   "date": "2027-02-05",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20270206",
+   "title": "Tahun Baru Imlek 2578 Kongzili",
+   "cat": "Libur nasional",
+   "date": "2027-02-06",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20270308",
+   "title": "Hari Suci Nyepi Tahun Baru Saka 1949",
+   "cat": "Libur nasional",
+   "date": "2027-03-08",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20270309",
+   "title": "Cuti bersama Idulfitri 1448 H",
+   "cat": "Cuti bersama",
+   "date": "2027-03-09",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20270310",
+   "title": "Hari Raya Idulfitri 1448 H (hari pertama)",
+   "cat": "Libur nasional",
+   "date": "2027-03-10",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20270311",
+   "title": "Hari Raya Idulfitri 1448 H (hari kedua)",
+   "cat": "Libur nasional",
+   "date": "2027-03-11",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20270312",
+   "title": "Cuti bersama Idulfitri 1448 H",
+   "cat": "Cuti bersama",
+   "date": "2027-03-12",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20270315",
+   "title": "Cuti bersama Idulfitri 1448 H",
+   "cat": "Cuti bersama",
+   "date": "2027-03-15",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20270325",
+   "title": "Cuti bersama Wafat Yesus Kristus",
+   "cat": "Cuti bersama",
+   "date": "2027-03-25",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20270326",
+   "title": "Wafat Yesus Kristus (Jumat Agung)",
+   "cat": "Libur nasional",
+   "date": "2027-03-26",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20270328",
+   "title": "Hari Paskah",
+   "cat": "Libur nasional",
+   "date": "2027-03-28",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20270501",
+   "title": "Hari Buruh Internasional",
+   "cat": "Libur nasional",
+   "date": "2027-05-01",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20270506",
+   "title": "Kenaikan Yesus Kristus",
+   "cat": "Libur nasional",
+   "date": "2027-05-06",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20270517",
+   "title": "Hari Raya Iduladha 1448 H",
+   "cat": "Libur nasional",
+   "date": "2027-05-17",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20270518",
+   "title": "Cuti bersama Iduladha 1448 H",
+   "cat": "Cuti bersama",
+   "date": "2027-05-18",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20270519",
+   "title": "Cuti bersama Waisak 2571 BE",
+   "cat": "Cuti bersama",
+   "date": "2027-05-19",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20270520",
+   "title": "Hari Raya Waisak 2571 BE",
+   "cat": "Libur nasional",
+   "date": "2027-05-20",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20270601",
+   "title": "Hari Lahir Pancasila",
+   "cat": "Libur nasional",
+   "date": "2027-06-01",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20270606",
+   "title": "Tahun Baru Islam 1 Muharram 1449 H",
+   "cat": "Libur nasional",
+   "date": "2027-06-06",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20270815",
+   "title": "Maulid Nabi Muhammad SAW",
+   "cat": "Libur nasional",
+   "date": "2027-08-15",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20270817",
+   "title": "Hari Kemerdekaan RI",
+   "cat": "Libur nasional",
+   "date": "2027-08-17",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20271224",
+   "title": "Cuti bersama Hari Raya Natal",
+   "cat": "Cuti bersama",
+   "date": "2027-12-24",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20271225",
+   "title": "Hari Raya Natal",
+   "cat": "Libur nasional",
+   "date": "2027-12-25",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  },
+  {
+   "id": "lib20271226",
+   "title": "Isra Mikraj Nabi Muhammad SAW 1449 H",
+   "cat": "Libur nasional",
+   "date": "2027-12-26",
+   "time": "",
+   "place": "Sesuai SKB 3 Menteri"
+  }
+ ],
+ "schedule": [
+  {
+   "id": "sa00",
+   "kelas": "A",
+   "hari": 0,
+   "jam": "08.00–09.40",
+   "mk": "Strategi Pembelajaran BK",
+   "ruang": "R. 2.1"
+  },
+  {
+   "id": "sa01",
+   "kelas": "A",
+   "hari": 0,
+   "jam": "10.00–11.40",
+   "mk": "Psikologi Perkembangan Anak dan Remaja",
+   "ruang": "R. 2.3"
+  },
+  {
+   "id": "sa10",
+   "kelas": "A",
+   "hari": 1,
+   "jam": "08.00–10.30",
+   "mk": "Kurikulum Pendidikan Indonesia",
+   "ruang": "R. 1.4"
+  },
+  {
+   "id": "sa11",
+   "kelas": "A",
+   "hari": 1,
+   "jam": "13.00–14.40",
+   "mk": "Kesehatan Mental",
+   "ruang": "R. 2.1"
+  },
+  {
+   "id": "sa20",
+   "kelas": "A",
+   "hari": 2,
+   "jam": "09.00–11.30",
+   "mk": "BK Komunitas",
+   "ruang": "R. 3.2"
+  },
+  {
+   "id": "sa30",
+   "kelas": "A",
+   "hari": 3,
+   "jam": "08.00–09.40",
+   "mk": "Psikologi Perkembangan Anak dan Remaja",
+   "ruang": "R. 2.3"
+  },
+  {
+   "id": "sa31",
+   "kelas": "A",
+   "hari": 3,
+   "jam": "10.00–11.40",
+   "mk": "Strategi Pembelajaran BK",
+   "ruang": "R. 2.1"
+  },
+  {
+   "id": "sa40",
+   "kelas": "A",
+   "hari": 4,
+   "jam": "07.30–09.10",
+   "mk": "Kesehatan Mental",
+   "ruang": "R. 2.1"
+  },
+  {
+   "id": "sb00",
+   "kelas": "B",
+   "hari": 0,
+   "jam": "10.00–11.40",
+   "mk": "Strategi Pembelajaran BK",
+   "ruang": "R. 2.2"
+  },
+  {
+   "id": "sb01",
+   "kelas": "B",
+   "hari": 0,
+   "jam": "13.00–14.40",
+   "mk": "Psikologi Perkembangan Anak dan Remaja",
+   "ruang": "R. 2.4"
+  },
+  {
+   "id": "sb10",
+   "kelas": "B",
+   "hari": 1,
+   "jam": "10.40–13.10",
+   "mk": "Kurikulum Pendidikan Indonesia",
+   "ruang": "R. 1.5"
+  },
+  {
+   "id": "sb11",
+   "kelas": "B",
+   "hari": 1,
+   "jam": "14.00–15.40",
+   "mk": "Kesehatan Mental",
+   "ruang": "R. 2.2"
+  },
+  {
+   "id": "sb20",
+   "kelas": "B",
+   "hari": 2,
+   "jam": "13.00–15.30",
+   "mk": "BK Komunitas",
+   "ruang": "R. 3.3"
+  },
+  {
+   "id": "sb30",
+   "kelas": "B",
+   "hari": 3,
+   "jam": "10.00–11.40",
+   "mk": "Psikologi Perkembangan Anak dan Remaja",
+   "ruang": "R. 2.4"
+  },
+  {
+   "id": "sb31",
+   "kelas": "B",
+   "hari": 3,
+   "jam": "13.00–14.40",
+   "mk": "Strategi Pembelajaran BK",
+   "ruang": "R. 2.2"
+  },
+  {
+   "id": "sb40",
+   "kelas": "B",
+   "hari": 4,
+   "jam": "09.20–11.00",
+   "mk": "Kesehatan Mental",
+   "ruang": "R. 2.2"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "t1",
+   "mk": "Kurikulum Pendidikan Indonesia",
+   "title": "Laporan analisis berita tren kurikulum",
+   "due": "2026-12-16",
+   "tipe": "Individu"
+  },
+  {
+   "id": "t2",
+   "mk": "Kesehatan Mental",
+   "title": "Laporan kelompok promosi kesehatan mental sekolah",
+   "due": "2026-12-18",
+   "tipe": "Kelompok"
+  },
+  {
+   "id": "t3",
+   "mk": "Psikologi Perkembangan Anak dan Remaja",
+   "title": "Poster digital perkembangan remaja",
+   "due": "2026-12-19",
+   "tipe": "Individu"
+  },
+  {
+   "id": "t4",
+   "mk": "Strategi Pembelajaran BK",
+   "title": "Buku kelompok Bab I dan Bab II",
+   "due": "2026-12-20",
+   "tipe": "Kelompok"
+  },
+  {
+   "id": "t5",
+   "mk": "BK Komunitas",
+   "title": "Laporan project komunitas",
+   "due": "2026-12-23",
+   "tipe": "Kelompok"
+  }
+ ],
+ "members": [
+  {
+   "id": "ma01",
+   "name": "Anggota A-01",
+   "kelas": "A"
+  },
+  {
+   "id": "ma02",
+   "name": "Anggota A-02",
+   "kelas": "A"
+  },
+  {
+   "id": "ma03",
+   "name": "Anggota A-03",
+   "kelas": "A"
+  },
+  {
+   "id": "ma04",
+   "name": "Anggota A-04",
+   "kelas": "A"
+  },
+  {
+   "id": "ma05",
+   "name": "Anggota A-05",
+   "kelas": "A"
+  },
+  {
+   "id": "ma06",
+   "name": "Anggota A-06",
+   "kelas": "A"
+  },
+  {
+   "id": "ma07",
+   "name": "Anggota A-07",
+   "kelas": "A"
+  },
+  {
+   "id": "ma08",
+   "name": "Anggota A-08",
+   "kelas": "A"
+  },
+  {
+   "id": "ma09",
+   "name": "Anggota A-09",
+   "kelas": "A"
+  },
+  {
+   "id": "ma10",
+   "name": "Anggota A-10",
+   "kelas": "A"
+  },
+  {
+   "id": "ma11",
+   "name": "Anggota A-11",
+   "kelas": "A"
+  },
+  {
+   "id": "ma12",
+   "name": "Anggota A-12",
+   "kelas": "A"
+  },
+  {
+   "id": "ma13",
+   "name": "Anggota A-13",
+   "kelas": "A"
+  },
+  {
+   "id": "ma14",
+   "name": "Anggota A-14",
+   "kelas": "A"
+  },
+  {
+   "id": "ma15",
+   "name": "Anggota A-15",
+   "kelas": "A"
+  },
+  {
+   "id": "ma16",
+   "name": "Anggota A-16",
+   "kelas": "A"
+  },
+  {
+   "id": "ma17",
+   "name": "Anggota A-17",
+   "kelas": "A"
+  },
+  {
+   "id": "ma18",
+   "name": "Anggota A-18",
+   "kelas": "A"
+  },
+  {
+   "id": "mb01",
+   "name": "Anggota B-01",
+   "kelas": "B"
+  },
+  {
+   "id": "mb02",
+   "name": "Anggota B-02",
+   "kelas": "B"
+  },
+  {
+   "id": "mb03",
+   "name": "Anggota B-03",
+   "kelas": "B"
+  },
+  {
+   "id": "mb04",
+   "name": "Anggota B-04",
+   "kelas": "B"
+  },
+  {
+   "id": "mb05",
+   "name": "Anggota B-05",
+   "kelas": "B"
+  },
+  {
+   "id": "mb06",
+   "name": "Anggota B-06",
+   "kelas": "B"
+  },
+  {
+   "id": "mb07",
+   "name": "Anggota B-07",
+   "kelas": "B"
+  },
+  {
+   "id": "mb08",
+   "name": "Anggota B-08",
+   "kelas": "B"
+  },
+  {
+   "id": "mb09",
+   "name": "Anggota B-09",
+   "kelas": "B"
+  },
+  {
+   "id": "mb10",
+   "name": "Anggota B-10",
+   "kelas": "B"
+  },
+  {
+   "id": "mb11",
+   "name": "Anggota B-11",
+   "kelas": "B"
+  },
+  {
+   "id": "mb12",
+   "name": "Anggota B-12",
+   "kelas": "B"
+  },
+  {
+   "id": "mb13",
+   "name": "Anggota B-13",
+   "kelas": "B"
+  },
+  {
+   "id": "mb14",
+   "name": "Anggota B-14",
+   "kelas": "B"
+  },
+  {
+   "id": "mb15",
+   "name": "Anggota B-15",
+   "kelas": "B"
+  },
+  {
+   "id": "mb16",
+   "name": "Anggota B-16",
+   "kelas": "B"
+  },
+  {
+   "id": "mb17",
+   "name": "Anggota B-17",
+   "kelas": "B"
+  },
+  {
+   "id": "mb18",
+   "name": "Anggota B-18",
+   "kelas": "B"
+  }
+ ],
+ "officers": [
+  {
+   "id": "o1",
+   "role": "Ketua angkatan",
+   "name": "",
+   "order": 1
+  },
+  {
+   "id": "o2",
+   "role": "Wakil ketua",
+   "name": "",
+   "order": 2
+  },
+  {
+   "id": "o3",
+   "role": "Sekretaris",
+   "name": "",
+   "order": 3
+  },
+  {
+   "id": "o4",
+   "role": "Bendahara",
+   "name": "",
+   "order": 4
+  },
+  {
+   "id": "o5",
+   "role": "Koordinator Kelas A",
+   "name": "",
+   "order": 5
+  },
+  {
+   "id": "o6",
+   "role": "Koordinator Kelas B",
+   "name": "",
+   "order": 6
+  },
+  {
+   "id": "o7",
+   "role": "Divisi akademik",
+   "name": "",
+   "order": 7
+  },
+  {
+   "id": "o8",
+   "role": "Divisi humas dan media",
+   "name": "",
+   "order": 8
+  }
+ ],
+ "finance": [
+  {
+   "id": "f1",
+   "date": "2026-12-06",
+   "desc": "Iuran Desember Kelas B",
+   "amount": 720000
+  },
+  {
+   "id": "f2",
+   "date": "2026-12-05",
+   "desc": "Iuran Desember Kelas A",
+   "amount": 960000
+  },
+  {
+   "id": "f3",
+   "date": "2026-12-03",
+   "desc": "Tanda mata dosen tamu",
+   "amount": -350000
+  },
+  {
+   "id": "f4",
+   "date": "2026-11-20",
+   "desc": "Konsumsi rapat angkatan",
+   "amount": -240000
+  },
+  {
+   "id": "f5",
+   "date": "2026-11-12",
+   "desc": "Cetak dan fotokopi tugas",
+   "amount": -85000
+  }
+ ],
+ "links": [
+  {
+   "id": "l1",
+   "label": "Grup angkatan",
+   "desc": "Tautan grup WhatsApp Kelas A dan Kelas B",
+   "url": "",
+   "order": 1
+  },
+  {
+   "id": "l2",
+   "label": "Folder materi",
+   "desc": "Tautan Drive bersama untuk materi dan referensi",
+   "url": "",
+   "order": 2
+  },
+  {
+   "id": "l3",
+   "label": "Instagram angkatan",
+   "desc": "Akun untuk dokumentasi dan info kegiatan",
+   "url": "",
+   "order": 3
+  },
+  {
+   "id": "l4",
+   "label": "Surel pengurus",
+   "desc": "Alamat untuk keperluan resmi angkatan",
+   "url": "",
+   "order": 4
+  }
+ ],
+ "meta": {
+  "demo": true,
+  "kasAwal": 1250000,
+  "iuranBulan": "Desember",
+  "targetA": 1200000,
+  "terkumpulA": 960000,
+  "targetB": 1200000,
+  "terkumpulB": 720000
+ }
+}
