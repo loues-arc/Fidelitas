@@ -431,13 +431,6 @@
  ],
  "tasks": [
   {
-   "id": "t3",
-   "mk": "Psikologi Perkembangan Anak dan Remaja",
-   "title": "Poster digital perkembangan remaja",
-   "due": "2026-12-19",
-   "tipe": "Individu"
-  },
-  {
    "id": "t4",
    "mk": "Strategi Pembelajaran BK",
    "title": "Buku kelompok Bab I dan Bab II",
