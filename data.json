@@ -480,12 +480,6 @@
  ],
  "finance": [
   {
-   "id": "f1",
-   "date": "2026-12-06",
-   "desc": "Iuran Desember Kelas B",
-   "amount": 720000
-  },
-  {
    "id": "f2",
    "date": "2026-12-05",
    "desc": "Iuran Desember Kelas A",
