@@ -480,12 +480,6 @@
  ],
  "finance": [
   {
-   "id": "f4",
-   "date": "2026-11-20",
-   "desc": "Konsumsi rapat angkatan",
-   "amount": -240000
-  },
-  {
    "id": "f5",
    "date": "2026-11-12",
    "desc": "Cetak dan fotokopi tugas",
