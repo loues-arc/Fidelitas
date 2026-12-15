@@ -480,12 +480,6 @@
  ],
  "finance": [
   {
-   "id": "f3",
-   "date": "2026-12-03",
-   "desc": "Tanda mata dosen tamu",
-   "amount": -350000
-  },
-  {
    "id": "f4",
    "date": "2026-11-20",
    "desc": "Konsumsi rapat angkatan",
