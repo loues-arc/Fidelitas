@@ -542,12 +542,12 @@
  ],
  "meta": {
   "demo": true,
-  "kasAwal": 1250000,
+  "kasAwal": 0,
   "iuranBulan": "Desember",
-  "targetA": 1200000,
-  "terkumpulA": 960000,
-  "targetB": 1200000,
-  "terkumpulB": 720000,
+  "targetA": 0,
+  "terkumpulA": 0,
+  "targetB": 0,
+  "terkumpulB": 0,
   "menfessUrl": "https://formspree.io/f/maejjaap"
  }
 }
