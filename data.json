@@ -51,14 +51,6 @@
  ],
  "events": [
   {
-   "id": "e6",
-   "date": "2027-02-01",
-   "title": "Kuliah semester genap dimulai",
-   "cat": "Akademik",
-   "place": "Sesuai kalender akademik",
-   "time": "07.30"
-  },
-  {
    "id": "lib20270105",
    "title": "Isra Mikraj Nabi Muhammad SAW",
    "cat": "Libur nasional",
