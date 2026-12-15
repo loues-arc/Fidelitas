@@ -51,14 +51,6 @@
  ],
  "events": [
   {
-   "id": "e4",
-   "date": "2026-12-27",
-   "title": "Rapat evaluasi angkatan",
-   "cat": "Organisasi",
-   "place": "Ruang diskusi BK",
-   "time": "15.00"
-  },
-  {
    "id": "e5",
    "date": "2027-01-09",
    "title": "Malam keakraban Kelas A dan B",
