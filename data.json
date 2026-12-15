@@ -431,13 +431,6 @@
  ],
  "tasks": [
   {
-   "id": "t1",
-   "mk": "Kurikulum Pendidikan Indonesia",
-   "title": "Laporan analisis berita tren kurikulum",
-   "due": "2026-12-16",
-   "tipe": "Individu"
-  },
-  {
    "id": "t2",
    "mk": "Kesehatan Mental",
    "title": "Laporan kelompok promosi kesehatan mental sekolah",
