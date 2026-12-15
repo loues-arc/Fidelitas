@@ -51,14 +51,6 @@
  ],
  "events": [
   {
-   "id": "e3",
-   "date": "2026-12-21",
-   "title": "UAS semester ganjil dimulai",
-   "cat": "Akademik",
-   "place": "Sesuai jadwal fakultas",
-   "time": "08.00"
-  },
-  {
    "id": "e4",
    "date": "2026-12-27",
    "title": "Rapat evaluasi angkatan",
