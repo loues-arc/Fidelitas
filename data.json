@@ -51,14 +51,6 @@
  ],
  "events": [
   {
-   "id": "e1",
-   "date": "2026-12-15",
-   "title": "Iuran kas Desember ditutup",
-   "cat": "Kas",
-   "place": "Bendahara kelas",
-   "time": "23.59"
-  },
-  {
    "id": "e3",
    "date": "2026-12-21",
    "title": "UAS semester ganjil dimulai",
