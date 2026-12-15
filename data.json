@@ -431,13 +431,6 @@
  ],
  "tasks": [
   {
-   "id": "t2",
-   "mk": "Kesehatan Mental",
-   "title": "Laporan kelompok promosi kesehatan mental sekolah",
-   "due": "2026-12-18",
-   "tipe": "Kelompok"
-  },
-  {
    "id": "t3",
    "mk": "Psikologi Perkembangan Anak dan Remaja",
    "title": "Poster digital perkembangan remaja",
