@@ -51,14 +51,6 @@
  ],
  "events": [
   {
-   "id": "e5",
-   "date": "2027-01-09",
-   "title": "Malam keakraban Kelas A dan B",
-   "cat": "Organisasi",
-   "place": "Lokasi menyusul",
-   "time": "18.30"
-  },
-  {
    "id": "e6",
    "date": "2027-02-01",
    "title": "Kuliah semester genap dimulai",
