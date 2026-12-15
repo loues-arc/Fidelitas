@@ -389,15 +389,7 @@
    "ruang": "R. 2.2"
   }
  ],
- "tasks": [
-  {
-   "id": "t5",
-   "mk": "BK Komunitas",
-   "title": "Laporan project komunitas",
-   "due": "2026-12-23",
-   "tipe": "Kelompok"
-  }
- ],
+ "tasks": [],
  "members": [
   {
    "id": "ma01",
