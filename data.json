@@ -478,14 +478,7 @@
    "order": 8
   }
  ],
- "finance": [
-  {
-   "id": "f5",
-   "date": "2026-11-12",
-   "desc": "Cetak dan fotokopi tugas",
-   "amount": -85000
-  }
- ],
+ "finance": [],
  "links": [
   {
    "id": "l1",
