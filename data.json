@@ -480,12 +480,6 @@
  ],
  "finance": [
   {
-   "id": "f2",
-   "date": "2026-12-05",
-   "desc": "Iuran Desember Kelas A",
-   "amount": 960000
-  },
-  {
    "id": "f3",
    "date": "2026-12-03",
    "desc": "Tanda mata dosen tamu",
