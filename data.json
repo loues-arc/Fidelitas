@@ -245,15 +245,7 @@
    "ruang": "R. 2.4"
   }
  ],
- "tasks": [
-  {
-   "title": "hehe",
-   "mk": "adalah",
-   "due": "2026-12-17",
-   "tipe": "Kelompok",
-   "id": "tmxpcyudd25c"
-  }
- ],
+ "tasks": [],
  "members": [
   {
    "id": "ma01",
