@@ -229,14 +229,6 @@
  ],
  "schedule": [
   {
-   "id": "sb01",
-   "kelas": "B",
-   "hari": 0,
-   "jam": "13.00–14.40",
-   "mk": "Psikologi Perkembangan Anak dan Remaja",
-   "ruang": "R. 2.4"
-  },
-  {
    "kelas": "A",
    "hari": 2,
    "jam": "07.10-08.50",
