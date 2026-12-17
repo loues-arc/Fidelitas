@@ -519,5 +519,14 @@
   "terkumpulB": 0,
   "menfessUrl": "https://formspree.io/f/maejjaap"
  },
- "gallery": []
+ "gallery": [
+  {
+   "album": "Kelas A",
+   "title": "Arsipp",
+   "date": "2026-12-31",
+   "url": "",
+   "img": "foto/gmxreeguu2kq-mxreehf7.jpg",
+   "id": "gmxreeguu2kq"
+  }
+ ]
 }
