@@ -235,16 +235,7 @@
    "id": "emxr85cxwlw0"
   }
  ],
- "schedule": [
-  {
-   "kelas": "A",
-   "hari": 2,
-   "jam": "07.10-08.50",
-   "mk": "Lahan Basah",
-   "ruang": "26 Atas",
-   "id": "smxpwol4tawo"
-  }
- ],
+ "schedule": [],
  "tasks": [],
  "members": [
   {
