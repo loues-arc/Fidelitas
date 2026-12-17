@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Situs angkatan Affektus Fidelitas, Bimbingan dan Konseling 2025">
 <link rel="icon" href="logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f8cdd8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Affektus">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>html{overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}@media (display-mode:standalone){body{-webkit-touch-callout:none}}</style>
 <title>Affektus Fidelitas</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@600&family=Nunito:wght@400;500;600;700;800&display=swap">
 <style>
@@ -2650,7 +2658,7 @@ function menfessSend(p){
   var hm=location.hostname.match(/^([^.]+)\.github\.io$/i),seg=location.pathname.split('/').filter(Boolean)[0];
   function viaApi(){return fetch('https://api.github.com/repos/'+hm[1]+'/'+seg+'/contents/data.json',{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
   function viaFile(){return fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
-  $('[data-panel=tentang]').insertAdjacentHTML('beforeend','<p class="note" id="ver" style="text-align:center;opacity:.65;margin-top:18px">Versi situs: 16 Des 2026 (D)</p>');
+  $('[data-panel=tentang]').insertAdjacentHTML('beforeend','<p class="note" id="ver" style="text-align:center;opacity:.65;margin-top:18px">Versi situs: 17 Des 2026 (E)</p>');
   var pend=null;
   try{pend=JSON.parse(localStorage.getItem('af-pend')||'null')}catch(e0){pend=null}
   if(pend&&pend.data&&Date.now()-pend.t<240000){
@@ -2746,5 +2754,6 @@ rise($('[data-panel="beranda"]'));
 
 </script>
 
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
 </html>
