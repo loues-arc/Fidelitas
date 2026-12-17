@@ -1,5 +1,5 @@
 /* Affektus Fidelitas: service worker. Jaringan lebih dulu, cache hanya cadangan saat offline/lambat. */
-var V='af-v5',STATIC=['./','index.html','logo.png','icon-192.png','icon-512.png','manifest.webmanifest'];
+var V='af-v6',STATIC=['./','index.html','logo.png','icon-192.png','icon-512.png','manifest.webmanifest'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return Promise.all(STATIC.map(function(u){return c.add(new Request(u,{cache:'reload'})).catch(function(){})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==V}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 function netFirst(req,keyReq,ms){
