@@ -690,11 +690,11 @@
  "finance": [],
  "links": [
   {
-   "id": "l1",
-   "label": "Grup angkatan",
+   "label": "Saluran angkatan",
    "desc": "Tautan grup WhatsApp Kelas A dan Kelas B",
    "url": "",
-   "order": 1
+   "order": 1,
+   "id": "l1"
   },
   {
    "id": "l2",
