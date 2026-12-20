@@ -440,14 +440,14 @@ body[data-p="tentang"]{--pc:#C9726A;--pc2:#EDB6A8;--pc3:#E3A94B}
 .hub::before{background:radial-gradient(circle at 28% 22%,color-mix(in srgb,var(--pc) 24%,var(--surface)),var(--surface) 68%)}
 
 /* kepala tiap menu */
-.p-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;align-items:center;padding:22px 26px;border-radius:var(--hr,44px 110px 44px 76px);background:linear-gradient(135deg,color-mix(in srgb,var(--pc) 46%,var(--surface)),color-mix(in srgb,var(--pc2) 34%,var(--surface)));box-shadow:var(--raise)}
+.p-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;align-items:center;padding:22px 30px 26px 26px;border-radius:var(--hr,44px 110px 44px 76px);background:linear-gradient(135deg,color-mix(in srgb,var(--pc) 46%,var(--surface)),color-mix(in srgb,var(--pc2) 34%,var(--surface)));box-shadow:var(--raise)}
 .p-hero .p-bg{position:absolute;right:-26px;top:-30px;width:210px;height:210px;opacity:.2;transform:rotate(14deg);--ic2:var(--ink);pointer-events:none}
 .p-hero .p-bg .i{width:100%;height:100%}
 .p-ic{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:var(--surface);box-shadow:var(--raise-sm);--ic2:var(--pc)}
 .p-ic .i{width:62%;height:62%}
 .p-hero h3{font-size:clamp(1.3rem,3vw,1.75rem);line-height:1.1;position:relative}
 .p-hero p{font-size:.88rem;color:var(--ink);opacity:.8;position:relative}
-.p-stats{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;position:relative}
+.p-stats{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;position:relative}
 .p-stat{padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--surface) 80%,transparent);font-size:.78rem;font-weight:700;color:var(--muted)}
 .p-stat b{color:var(--ink);font-family:var(--f-display);font-size:.95rem;margin-right:4px}
 [data-p-h="kabar"]{--hr:44px 120px 44px 80px}
@@ -770,6 +770,9 @@ body.admin .mf-inbox{display:block}
 .lb-link{font-weight:700;color:var(--rose);text-decoration:none}
 .ph-prev{display:block;max-width:100%;max-height:160px;border-radius:12px;margin-top:8px;object-fit:cover}
 @media (max-width:420px){.lb-grid{grid-template-columns:minmax(0,1fr)}}
+
+.gal-add{display:flex;justify-content:center;margin-top:16px}
+.p-stats{padding-bottom:2px}
 </style>
 </head>
 <body>
@@ -1004,6 +1007,7 @@ body.admin .mf-inbox{display:block}
       <section class="panel" data-panel="galeri" hidden>
         <div class="sub-h"><p class="note" style="margin:0">Ketuk album untuk membukanya. Dokumentasi ditambahkan oleh pengurus.</p><button type="button" class="btn adm-only" data-add="gallery" data-fx="none">+ Tambah dokumentasi</button></div>
         <div class="gal" id="gal"></div>
+        <div class="gal-add adm-only"><button type="button" class="btn" data-add="gallery" data-fx="none">+ Tambah dokumentasi atau agenda baru</button></div>
       </section>
 
       <!-- tentang -->
@@ -1445,7 +1449,8 @@ var DEFAULTS={"news": [{"id": "n1", "pinned": true, "date": "2026-12-10", "cat":
 var COLS=['news','events','schedule','tasks','members','officers','finance','links','gallery'];
 var DAYS=['Senin','Selasa','Rabu','Kamis','Jumat'];
 var CATS=['Umum','Akademik','Kas','Organisasi'];
-var ALBUM=[['t1 g1','Pengukuhan angkatan'],['t2 g2','Hari pertama kuliah'],['t3 g3','Kelas A'],['t4 g4','Kunjungan lapangan'],['t5 g5','Kelas B dan malam keakraban']];
+var ALBUM_BASE=[['t1 g1','Pengukuhan angkatan'],['t2 g2','Hari pertama kuliah'],['t3 g3','Kelas A'],['t4 g4','Kunjungan lapangan'],['t5 g5','Kelas B dan malam keakraban']];
+function albumList(){var L=ALBUM_BASE.slice(),seen={};L.forEach(function(a){seen[a[1]]=1});(S&&S.gallery||[]).slice().sort(function(a,b){return String(a.date||'')>String(b.date||'')?1:-1}).forEach(function(x){var n=String(x.album||'').trim();if(n&&!seen[n]){seen[n]=1;var k=L.length%5+1;L.push(['t'+k+' g'+k,n])}});return L}
 var MOODS=[
   {id:'senang',n:'Senang',c:'#F2C46B',msg:'Senang mendengarnya! Bagikan semangat itu ke teman sekelas hari ini.',f:'<path d="M12 23q8 9 16 0"/><circle cx="14" cy="16" r="1.4"/><circle cx="26" cy="16" r="1.4"/>'},
   {id:'tenang',n:'Tenang',c:'#F4B5C0',msg:'Tenang itu berharga. Jaga ritmemu, ya.',f:'<path d="M10 17q3 3 6 0M24 17q3 3 6 0M14 26q6 4 12 0"/>'},
@@ -2137,9 +2142,9 @@ function galItems(name){return S.gallery.filter(function(x){return x.album===nam
 var lbfill=null;
 function renderGal(){
   var box=$('#gal');if(!box)return;
-  box.innerHTML=ALBUM.map(function(a){
+  box.innerHTML=albumList().map(function(a){
     var its=galItems(a[1]),cover=its.filter(function(x){return imgSrc(x.img)})[0];
-    return '<button type="button" class="tile '+a[0]+(cover?' has-ph':'')+'" data-fx="hearts" data-cls="'+a[0].split(' ')[1]+'" data-t="'+a[1]+'" aria-label="Buka album '+a[1]+'">'+(cover?'<img class="ph" src="'+esc(imgSrc(cover.img))+'" alt="" loading="lazy">':PAT)+'<span class="cap"><b>'+a[1]+'</b><small>'+(its.length?its.length+' dokumentasi':'Album menyusul')+'</small></span></button>'}).join('');
+    return '<button type="button" class="tile '+a[0]+(cover?' has-ph':'')+'" data-fx="hearts" data-cls="'+a[0].split(' ')[1]+'" data-t="'+esc(a[1])+'" aria-label="Buka album '+esc(a[1])+'">'+(cover?'<img class="ph" src="'+esc(imgSrc(cover.img))+'" alt="" loading="lazy">':PAT)+'<span class="cap"><b>'+esc(a[1])+'</b><small>'+(its.length?its.length+' dokumentasi':'Album menyusul')+'</small></span></button>'}).join('');
   if(lbfill)lbfill();
 }
 (function(){
@@ -2229,7 +2234,7 @@ function heroStats(){
     tugas:[[left,'belum selesai'],[S.tasks.length-left,'selesai']],
     anggota:[[S.members.length,'anggota'],[ma,'Kelas A'],[mb,'Kelas B']],
     kas:[[RP.format(num(S.meta.kasAwal)+inn-out),'saldo']],
-    galeri:[[S.gallery.length,'dokumentasi'],[ALBUM.length,'album']],
+    galeri:[[S.gallery.length,'dokumentasi'],[albumList().length,'album']],
     tentang:[[S.officers.length,'jabatan'],[S.links.length,'kanal']]
   };
   Object.keys(H).forEach(function(k){var el=$('.p-hero[data-p-h="'+k+'"] .p-stats');if(el)el.innerHTML=H[k].map(function(x){return '<span class="p-stat"><b'+(typeof x[0]==='number'?' data-n="'+x[0]+'"':'')+'>'+esc(x[0])+'</b>'+esc(x[1])+'</span>'}).join('')});
@@ -2347,12 +2352,12 @@ var FORMS={
     toForm:function(it){return{date:it.date,desc:it.desc,jenis:num(it.amount)<0?'keluar':'masuk',amount:Math.abs(num(it.amount))}},
     fromForm:function(d){return{date:d.date,desc:d.desc,amount:d.jenis==='keluar'?-d.amount:d.amount}}},
   gallery:{label:'dokumentasi',fields:[
-    {k:'album',l:'Album',t:'select',o:ALBUM.map(function(a){return a[1]})},
+    {k:'album',l:'Nama agenda / album (ketik sendiri atau pilih)',t:'album',req:1,max:80,ph:'Misalnya: Seminar Nasional BK'},
     {k:'title',l:'Keterangan',t:'text',max:140,ph:'Misalnya: Foto bersama setelah pengukuhan'},
     {k:'date',l:'Tanggal kegiatan',t:'date'},
     {k:'img',l:'Foto (JPG atau PNG)',t:'photo'},
     {k:'url',l:'Tautan dokumentasi lain (opsional, https://...)',t:'url',max:300,ph:'https://'}],
-    def:function(){return{album:curAlbum||ALBUM[0][1],date:key(today)}}},
+    def:function(){return{album:curAlbum||'',date:key(today)}}},
   links:{label:'tautan',fields:[
     {k:'label',l:'Nama tautan',t:'text',req:1,max:80},
     {k:'desc',l:'Keterangan',t:'text',max:160},
@@ -2375,6 +2380,7 @@ function fieldHtml(f,v){
   if(f.t==='photo'){var cur=imgSrc(v);return '<label class="fld" for="'+id+'"><span>'+esc(f.l)+'</span><input id="'+id+'" type="file" accept="image/*">'+(cur?'<img class="ph-prev" src="'+esc(cur)+'" alt="Foto saat ini"><small class="note">Foto sudah ada. Pilih file baru kalau ingin menggantinya.</small>':'')+'</label>'}
   if(f.t==='check')return '<label class="fld chk"><input type="checkbox" id="'+id+'"'+(v?' checked':'')+'><span>'+esc(f.l)+'</span></label>';
   var inner;
+  if(f.t==='album'){return '<label class="fld" for="'+id+'"><span>'+esc(f.l)+' *</span><input id="'+id+'" type="text" list="f_album_list" maxlength="'+(f.max||80)+'" value="'+esc(val)+'" placeholder="'+esc(f.ph||'')+'" autocomplete="off"><datalist id="f_album_list">'+albumList().map(function(a){return '<option value="'+esc(a[1])+'">'}).join('')+'</datalist></label>'}
   if(f.t==='select')inner='<select id="'+id+'">'+f.o.map(function(o){var ov=Array.isArray(o)?o[0]:o,ol=Array.isArray(o)?o[1]:o;return '<option value="'+esc(ov)+'"'+(String(ov)===String(val)?' selected':'')+'>'+esc(ol)+'</option>'}).join('')+'</select>';
   else if(f.t==='textarea')inner='<textarea id="'+id+'" maxlength="'+(f.max||500)+'">'+esc(val)+'</textarea>';
   else inner='<input id="'+id+'" type="'+f.t+'" value="'+esc(val)+'"'+(f.max?' maxlength="'+f.max+'"':'')+(f.ph?' placeholder="'+esc(f.ph)+'"':'')+(f.t==='number'?' min="0" step="1" inputmode="numeric"':'')+(f.t==='url'?' inputmode="url" autocapitalize="off"':'')+'>';
